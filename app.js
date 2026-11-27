@@ -71,7 +71,6 @@ function selectProfile(type, event) {
 
   const profileGate = document.getElementById("profile-gate");
   const loaderGate = document.getElementById("nf-loader-gate");
-  const loaderAvatarTarget = document.getElementById("loader-avatar-target");
 
   // 1. Récupération de l'avatar cliqué (ou visiteur caché par défaut)
   let profileBox = event ? event.currentTarget : null;
@@ -79,75 +78,15 @@ function selectProfile(type, event) {
     profileBox = document.querySelector(".hidden-visitor-avatar");
   }
 
-  let defaultAvatarHTML =
-    '<img src="images/guillaume-portrait.webp" alt="Guillaume Gemelas" style="width:100%; height:100%; object-fit:cover;">';
-
-  if (profileBox) {
-    const avatarWrap = profileBox.querySelector(".profile-avatar-wrap");
-    if (avatarWrap) {
-      defaultAvatarHTML = avatarWrap.innerHTML;
-    }
-  }
-
-  // 2. Application de l'avatar au loader, formulaire et drawer
-  if (loaderAvatarTarget) {
-    loaderAvatarTarget.innerHTML = defaultAvatarHTML;
-  }
-
-  const formAvatarContainer = document.getElementById("form-user-avatar");
-  if (formAvatarContainer) {
-    formAvatarContainer.innerHTML = defaultAvatarHTML;
-  }
-
-  const drawerAvatarContainer = document.getElementById("drawer-user-avatar");
-  if (drawerAvatarContainer) {
-    drawerAvatarContainer.innerHTML = defaultAvatarHTML;
-  }
-
-  // Mise à jour sécurisée de l'avatar dans la barre de navigation
-  const currentHeaderAvatar = document.getElementById("current-user-avatar");
-  if (currentHeaderAvatar && profileBox) {
-    const avatarWrap = profileBox.querySelector(".profile-avatar-wrap");
-    if (avatarWrap) {
-      const svgElement = avatarWrap.querySelector("svg");
-      const imgElement = avatarWrap.querySelector("img");
-
-      if (svgElement) {
-        const clonedSvg = svgElement.cloneNode(true);
-        clonedSvg.setAttribute("width", "32");
-        clonedSvg.setAttribute("height", "32");
-        clonedSvg.style.borderRadius = "4px";
-        clonedSvg.id = "current-user-avatar";
-        currentHeaderAvatar.replaceWith(clonedSvg);
-      } else if (imgElement) {
-        const newImg = document.createElement("img");
-        newImg.id = "current-user-avatar";
-        newImg.src = imgElement.src;
-        newImg.alt = imgElement.alt || "Avatar utilisateur";
-        newImg.style.width = "32px";
-        newImg.style.height = "32px";
-        newImg.style.borderRadius = "4px";
-        newImg.style.objectFit = "cover";
-        currentHeaderAvatar.replaceWith(newImg);
-      }
-    }
-  }
+  // 2. Application de l'avatar au loader, formulaire, drawer et header
+  applyProfileAvatars(profileBox);
 
   // 3. Activation du loader
   if (loaderGate) loaderGate.classList.add("active");
   if (profileGate) profileGate.classList.add("hidden");
 
   // 4. Lancement de la vidéo d'arrière-plan du Hero
-  const videoFrame = document.getElementById("billboard-video-frame");
-  if (videoFrame && !videoFrame.src && videoFrame.dataset.src) {
-    videoFrame.src = videoFrame.dataset.src;
-
-    videoFrame.onload = () => {
-      setTimeout(() => {
-        videoFrame.classList.add("is-loaded");
-      }, 5000);
-    };
-  }
+  startHeroVideo();
 
   // 5. Fin du loader et redirection vers la section ciblée
   setTimeout(() => {
@@ -168,10 +107,140 @@ function selectProfile(type, event) {
   }, 1300);
 }
 
+function startHeroVideo() {
+  const videoFrame = document.getElementById("billboard-video-frame");
+  if (videoFrame && !videoFrame.src && videoFrame.dataset.src) {
+    videoFrame.src = videoFrame.dataset.src;
+
+    videoFrame.onload = () => {
+      setTimeout(() => {
+        videoFrame.classList.add("is-loaded");
+      }, 5000);
+    };
+  }
+}
+
+// Les dégradés SVG sont référencés par id. Une copie qui garde l'id d'origine
+// pointe vers le dégradé du portail, qui ne s'affiche pas quand il est en
+// display:none (arrivée avec un hash). Chaque copie reçoit donc ses propres ids.
+function withUniqueSvgIds(markup, prefix) {
+  return markup
+    .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`)
+    .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${prefix}-${id})`);
+}
+
+function getAvatarMarkup(profileBox, prefix) {
+  const avatarWrap = profileBox?.querySelector(".profile-avatar-wrap");
+  return avatarWrap ? withUniqueSvgIds(avatarWrap.innerHTML, prefix) : null;
+}
+
+function applyProfileAvatars(profileBox) {
+  const loaderAvatarTarget = document.getElementById("loader-avatar-target");
+
+  const defaultAvatarHTML =
+    '<img src="images/guillaume-portrait.webp" alt="Guillaume Gemelas" style="width:100%; height:100%; object-fit:cover;">';
+
+  // 3. Application de l'avatar au loader, formulaire et drawer
+  if (loaderAvatarTarget) {
+    loaderAvatarTarget.innerHTML =
+      getAvatarMarkup(profileBox, "loader") ?? defaultAvatarHTML;
+  }
+
+  const formAvatarContainer = document.getElementById("form-user-avatar");
+  if (formAvatarContainer) {
+    formAvatarContainer.innerHTML =
+      getAvatarMarkup(profileBox, "form") ?? defaultAvatarHTML;
+  }
+
+  const drawerAvatarContainer = document.getElementById("drawer-user-avatar");
+  if (drawerAvatarContainer) {
+    drawerAvatarContainer.innerHTML =
+      getAvatarMarkup(profileBox, "drawer") ?? defaultAvatarHTML;
+  }
+
+  // Mise à jour sécurisée de l'avatar dans la barre de navigation
+  const currentHeaderAvatar = document.getElementById("current-user-avatar");
+  if (currentHeaderAvatar && profileBox) {
+    const avatarWrap = profileBox.querySelector(".profile-avatar-wrap");
+    if (avatarWrap) {
+      const svgElement = avatarWrap.querySelector("svg");
+      const imgElement = avatarWrap.querySelector("img");
+
+      if (svgElement) {
+        const template = document.createElement("template");
+        template.innerHTML = withUniqueSvgIds(svgElement.outerHTML, "header");
+        const clonedSvg = template.content.firstElementChild;
+        clonedSvg.setAttribute("width", "32");
+        clonedSvg.setAttribute("height", "32");
+        clonedSvg.style.borderRadius = "4px";
+        clonedSvg.id = "current-user-avatar";
+        currentHeaderAvatar.replaceWith(clonedSvg);
+      } else if (imgElement) {
+        const newImg = document.createElement("img");
+        newImg.id = "current-user-avatar";
+        newImg.src = imgElement.src;
+        newImg.alt = imgElement.alt || "Avatar utilisateur";
+        newImg.style.width = "32px";
+        newImg.style.height = "32px";
+        newImg.style.borderRadius = "4px";
+        newImg.style.objectFit = "cover";
+        currentHeaderAvatar.replaceWith(newImg);
+      }
+    }
+  }
+}
+
 function switchProfileGate() {
   const profileGate = document.getElementById("profile-gate");
   if (profileGate) profileGate.classList.remove("hidden");
 }
+
+// Liens directs depuis les guides (ex. ../index.html#prestat) : chaque hash
+// pointe vers une section de l'accueil, ou vers une modale pour À Propos / FAQ
+const HASH_ROUTES = {
+  "#row-web": "row-web",
+  "#realisations": "row-web",
+  "#row-prestations": "row-prestations",
+  "#prestat": "row-prestations",
+  "#row-drone": "row-drone",
+  "#drone": "row-drone",
+  "#row-reviews": "row-reviews",
+  "#avis": "row-reviews",
+  "#contact-section": "contact-section",
+  "#apropos": "about",
+  "#faq": "faq",
+};
+
+// Passe le portail de profil et le loader, active le profil (Web, Drone pour
+// #row-drone), puis défile vers la cible comme après un clic depuis l'accueil
+window.addEventListener("DOMContentLoaded", () => {
+  const target = HASH_ROUTES[window.location.hash];
+  if (!target) return;
+
+  const profileGate = document.getElementById("profile-gate");
+  if (profileGate) profileGate.classList.add("hidden");
+
+  const loaderGate = document.getElementById("nf-loader-gate");
+  if (loaderGate) loaderGate.classList.remove("active");
+
+  const profileType = target === "row-drone" ? "drone" : "web";
+  const profileCard = document.querySelector(
+    `[onclick*="selectProfile('${profileType}'"]`,
+  );
+  applyProfileAvatars(profileCard);
+  startHeroVideo();
+  document.getElementById("billboard-top")?.classList.add("is-revealed");
+
+  // Attend le chargement complet (images, polices) pour calculer la position finale
+  window.addEventListener(
+    "load",
+    () => {
+      if (target === "about" || target === "faq") openModalDetails(target);
+      else smoothScrollToTarget(target);
+    },
+    { once: true },
+  );
+});
 
 window.addEventListener("scroll", () => {
   const nav = document.getElementById("navbar");

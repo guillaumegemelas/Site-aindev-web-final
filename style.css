@@ -19,6 +19,11 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Arrivée avec une ancre (ex. ../index.html#prestat) : pas de flash du portail de profil */
+html.skip-profile-gate #profile-gate {
+  display: none !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -3403,4 +3408,254 @@ body {
 #billboard-video-frame {
   pointer-events: none; /* Désactive complètement le hover et le clic sur l'iframe */
   user-select: none;
+}
+
+/* ========================================================
+   GUIDES & COULISSES : rangée d'accueil + pages d'articles
+   (classes préfixées .guide- pour ne rien impacter d'existant)
+   ======================================================== */
+
+/* Carte-lien dans la rangée : vrai <a>, sans modale */
+a.carousel-card.guide-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.carousel-card.guide-card-link:focus-visible {
+  outline: 2px solid var(--aindev-cyan);
+  outline-offset: 3px;
+}
+
+/* Header réel (copié de index.html) : petits ajustements pour les pages guides */
+a.nf-logo {
+  text-decoration: none;
+}
+
+a.user-pill,
+a.user-pill:visited {
+  color: var(--nf-white);
+  text-decoration: none;
+}
+
+/* Zone de lecture : le body global bloque la sélection, on la rouvre ici */
+.guide-main {
+  background: var(--nf-black);
+  min-height: 100vh;
+  padding: 0 0 80px;
+}
+
+/* Bannière cinématographique pleine largeur, en haut de l'article */
+.guide-hero {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 380px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--nf-black);
+}
+
+.guide-hero img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dégradé qui se fond dans le noir juste au-dessus du badge et du titre */
+.guide-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 65%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.7) 60%,
+    var(--nf-black) 100%
+  );
+  pointer-events: none;
+}
+
+.guide-article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 20px 0;
+  user-select: text;
+  -webkit-user-select: text;
+  color: #d4d4d4;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.guide-eyebrow {
+  display: inline-block;
+  color: var(--aindev-cyan);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.guide-article h1 {
+  color: var(--nf-white);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.guide-meta {
+  color: var(--nf-gray);
+  font-size: 0.88rem;
+  margin-bottom: 32px;
+}
+
+.guide-lead {
+  color: var(--nf-white);
+  font-size: 1.18rem;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  padding-left: 16px;
+  border-left: 3px solid var(--aindev-cyan);
+}
+
+.guide-article h2 {
+  color: var(--nf-white);
+  font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 44px 0 14px;
+}
+
+.guide-article p {
+  margin-bottom: 18px;
+}
+
+.guide-article ul,
+.guide-article ol {
+  margin: 0 0 20px 22px;
+}
+
+.guide-article li {
+  margin-bottom: 8px;
+}
+
+.guide-article strong {
+  color: var(--nf-white);
+}
+
+.guide-article a {
+  color: var(--aindev-cyan);
+}
+
+.guide-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 24px;
+  font-size: 0.95rem;
+}
+
+.guide-article th,
+.guide-article td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: top;
+}
+
+.guide-article th {
+  color: var(--nf-white);
+  background: var(--nf-card);
+}
+
+.guide-table-scroll {
+  overflow-x: auto;
+}
+
+/* Bloc d'appel à l'action en bas d'article */
+.guide-cta {
+  margin-top: 56px;
+  padding: 28px 24px;
+  background: var(--nf-card);
+  border: 1px solid rgba(29, 146, 225, 0.35);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.guide-cta h2 {
+  margin: 0 0 10px;
+}
+
+.guide-cta p {
+  margin-bottom: 20px;
+}
+
+.guide-cta-btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 6px;
+  background: var(--aindev-blue);
+  color: var(--nf-white);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.guide-article a.guide-cta-btn {
+  color: var(--nf-white);
+}
+
+.guide-cta-btn:hover,
+.guide-cta-btn:focus-visible {
+  background: var(--aindev-blue-glow);
+}
+
+/* Badge discret sur les tuiles de la rangée guides */
+.guide-pill-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  background: rgba(10, 12, 16, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--nf-white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 3px 8px;
+  line-height: 1.4;
+}
+
+@media (max-width: 580px) {
+  .guide-main {
+    padding: 0 0 60px;
+  }
+  .guide-hero {
+    height: 240px;
+  }
+  .guide-hero img {
+    height: 240px;
+  }
+  .guide-article {
+    font-size: 1rem;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .guide-cta {
+    padding: 24px 16px;
+  }
+  .guide-cta-btn {
+    display: block;
+  }
 }

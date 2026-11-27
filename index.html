@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr" prefix="og: https://ogp.me/ns#">
   <head>
+    <script>if (window.location.hash && window.location.hash !== '#') { document.documentElement.classList.add('skip-profile-gate'); }</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -2451,6 +2452,104 @@
               <i class="fa-solid fa-arrow-right"></i>
             </span>
           </div>
+        </div>
+      </section>
+
+      <!-- GUIDES & COULISSES : vrais liens vers /guides/ (pas de modale) -->
+      <section class="nf-row" id="row-guides">
+        <h2 class="row-title">
+          Guides &amp; Coulisses
+          <span>Conseils pour votre site dans l'Ain ›</span>
+        </h2>
+        <div class="carousel-wrapper">
+          <button
+            class="slider-arrow left"
+            onclick="scrollCarousel('track-guides', -1)"
+            aria-label="Précédent"
+          >
+            ‹
+          </button>
+          <div class="carousel-slider" id="track-guides">
+            <a
+              class="carousel-card guide-card-link"
+              href="/guides/pourquoi-site-statique-rapide-pme-ain.html"
+            >
+              <div class="card-media-wrapper">
+                <span class="guide-pill-badge">Web</span>
+                <img
+                  src="images/site-leger-performant.webp"
+                  alt="Guide Aindev : pourquoi un site léger et rapide fait la différence pour une entreprise de l'Ain"
+                  loading="lazy"
+                />
+                <div class="card-dim-film"></div>
+              </div>
+              <div class="card-overlay">
+                <h3>Pourquoi un site léger fait la différence</h3>
+                <span>Guide · Performance web · 6 min</span>
+              </div>
+            </a>
+            <a
+              class="carousel-card guide-card-link"
+              href="/guides/referencement-local-google-entreprise-ain.html"
+            >
+              <div class="card-media-wrapper">
+                <span class="guide-pill-badge">Web</span>
+                <img
+                  src="images/seo-local-ain.webp"
+                  alt="Guide Aindev : référencement local Google pour une entreprise de l'Ain"
+                  loading="lazy"
+                />
+                <div class="card-dim-film"></div>
+              </div>
+              <div class="card-overlay">
+                <h3>Référencement local : 5 réglages concrets</h3>
+                <span>Guide · SEO Local · 5 min</span>
+              </div>
+            </a>
+            <a
+              class="carousel-card guide-card-link"
+              href="/guides/tournage-drone-entreprise-ain-autorisations.html"
+            >
+              <div class="card-media-wrapper">
+                <span class="guide-pill-badge">Drone</span>
+                <img
+                  src="images/drone-entreprise-ain.webp"
+                  alt="Guide Aindev : tournage drone en entreprise dans l'Ain, autorisations et cadre légal"
+                  loading="lazy"
+                />
+                <div class="card-dim-film"></div>
+              </div>
+              <div class="card-overlay">
+                <h3>Tournage drone : autorisations dans l'Ain</h3>
+                <span>Guide · Prise de vue Drone · 6 min</span>
+              </div>
+            </a>
+            <a
+              class="carousel-card guide-card-link"
+              href="/guides/refonte-site-internet-bourg-en-bresse-optimiser-ou-refaire.html"
+            >
+              <div class="card-media-wrapper">
+                <span class="guide-pill-badge">Web</span>
+                <img
+                  src="images/refonte-site-ain.webp"
+                  alt="Guide Aindev : refonte de site internet à Bourg-en-Bresse, optimiser l'existant ou repartir de zéro"
+                  loading="lazy"
+                />
+                <div class="card-dim-film"></div>
+              </div>
+              <div class="card-overlay">
+                <h3>Refonte ou optimisation : que choisir ?</h3>
+                <span>Guide · Stratégie Web · 6 min</span>
+              </div>
+            </a>
+          </div>
+          <button
+            class="slider-arrow right"
+            onclick="scrollCarousel('track-guides', 1)"
+            aria-label="Suivant"
+          >
+            ›
+          </button>
         </div>
       </section>
 
