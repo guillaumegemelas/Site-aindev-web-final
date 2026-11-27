@@ -204,6 +204,7 @@ const HASH_ROUTES = {
   "#prestat": "row-prestations",
   "#row-drone": "row-drone",
   "#drone": "row-drone",
+  "#row-guides": "row-guides",
   "#row-reviews": "row-reviews",
   "#avis": "row-reviews",
   "#contact-section": "contact-section",
@@ -633,6 +634,7 @@ const scrollableSections = [
   { id: "row-web", target: "row-web" },
   { id: "row-prestations", target: "row-prestations" },
   { id: "row-drone", target: "row-drone" },
+  { id: "row-guides", target: "row-guides" },
   { id: "row-reviews", target: "row-reviews" },
   { id: "contact-section", target: "contact-section" },
 ];

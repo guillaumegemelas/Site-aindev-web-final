@@ -2355,6 +2355,18 @@ body {
    OPTIMISATIONS RESPONSIVES MOBILE & TABLETTE
    ======================================================== */
 
+/* --- BARRE DESKTOP COMPACTE (961px à 1380px) : évite le débordement --- */
+@media (max-width: 1380px) and (min-width: 961px) {
+  .nf-menu-links a.nav-link {
+    font-size: 0.82rem;
+    padding: 8px 13px;
+  }
+
+  .nf-menu-links a.nav-link.nav-contact-btn {
+    padding: 8px 15px;
+  }
+}
+
 /* --- TABLETTES & PETITS ÉCRANS (<= 960px) --- */
 @media (max-width: 960px) {
   .nf-contact-container {
