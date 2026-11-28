@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Règle critique : fond noir avant le chargement de style.css (pas de flash blanc) -->
+    <style>html, body { background-color: #000000; color: #ffffff; }</style>
+    <link rel="stylesheet" href="/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Page introuvable (404) · Aindev</title>
+    <meta name="description" content="Cette page n'existe plus ou a quitté le catalogue. Revenez à l'accueil d'Aindev." />
+    <meta name="robots" content="noindex" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ========================================================
+         PAGE 404 — univers streaming sombre + cyan Aindev
+         ======================================================== */
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: var(--font-main);
+        overflow-x: hidden;
+        user-select: text;
+      }
+
+      .nf-404 {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        isolation: isolate;
+        overflow: hidden;
+        --mx: 50%;
+        --my: 40%;
+      }
+
+      /* Quadrillage discret */
+      .nf-404::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image:
+          linear-gradient(rgba(29, 146, 225, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(29, 146, 225, 0.07) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 100%);
+      }
+
+      /* Halo radar cyan qui suit (légèrement) la souris */
+      .nf-404::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+          circle 420px at var(--mx) var(--my),
+          rgba(29, 146, 225, 0.22) 0%,
+          rgba(0, 91, 154, 0.12) 35%,
+          transparent 70%
+        );
+        transition: background-position 0.4s ease-out;
+        pointer-events: none;
+      }
+
+      /* Header minimal */
+      .nf-404-header {
+        width: 100%;
+        padding: 22px clamp(20px, 5vw, 56px);
+      }
+
+      .nf-404-header .nf-logo {
+        display: inline-block;
+        text-decoration: none;
+        font-size: 1.6rem;
+      }
+
+      /* Contenu centré */
+      .nf-404-main {
+        flex: 1;
+        width: 100%;
+        max-width: 880px;
+        padding: 0 24px 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      /* Badge streaming */
+      .nf-404-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 16px;
+        border: 1px solid rgba(29, 146, 225, 0.5);
+        border-radius: 999px;
+        background: rgba(0, 91, 154, 0.15);
+        color: var(--aindev-cyan);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .nf-404-badge::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff5a3c;
+        box-shadow: 0 0 10px #ff5a3c;
+        animation: nf-404-blink 1.2s steps(2, start) infinite;
+      }
+
+      /* Grand 404 avec glitch lumineux cyan / orange */
+      .nf-404-code {
+        position: relative;
+        margin: 26px 0 18px;
+        font-size: clamp(7rem, 26vw, 15rem);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        color: var(--nf-white);
+        text-shadow: 0 0 24px rgba(29, 146, 225, 0.35);
+        isolation: isolate;
+      }
+
+      .nf-404-code::before,
+      .nf-404-code::after {
+        content: attr(data-text);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        opacity: 0.8;
+      }
+
+      .nf-404-code::before {
+        color: var(--aindev-cyan);
+        animation: nf-404-glitch-a 3.6s infinite steps(1, end);
+      }
+
+      .nf-404-code::after {
+        color: #ff6b35;
+        animation: nf-404-glitch-b 3.6s infinite steps(1, end);
+      }
+
+      /* Balayage lumineux qui traverse le titre */
+      .nf-404-code span {
+        position: relative;
+        display: inline-block;
+        background: linear-gradient(
+          100deg,
+          var(--nf-white) 0%,
+          var(--nf-white) 42%,
+          var(--aindev-cyan) 50%,
+          var(--nf-white) 58%,
+          var(--nf-white) 100%
+        );
+        background-size: 250% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: nf-404-sweep 4.8s ease-in-out infinite;
+      }
+
+      .nf-404-title {
+        font-size: clamp(1.3rem, 3.4vw, 1.9rem);
+        font-weight: 800;
+        line-height: 1.3;
+        margin-bottom: 12px;
+      }
+
+      .nf-404-text {
+        max-width: 560px;
+        color: #c9ced6;
+        font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+        line-height: 1.6;
+      }
+
+      /* Bouton principal */
+      .nf-404-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 32px;
+        padding: 15px 34px;
+        border-radius: 6px;
+        background: var(--nf-white);
+        color: var(--nf-black);
+        font-size: 1rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(29, 146, 225, 0.25);
+        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .nf-404-cta:hover,
+      .nf-404-cta:focus-visible {
+        transform: translateY(-2px);
+        background: var(--aindev-cyan);
+        color: var(--nf-white);
+        box-shadow: 0 14px 36px rgba(29, 146, 225, 0.45);
+        outline: none;
+      }
+
+      /* Mini-tuiles de rattrapage */
+      .nf-404-tiles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        margin-top: 44px;
+      }
+
+      .nf-404-tile {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 110px;
+        padding: 18px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(160deg, #1a1d23 0%, var(--nf-card) 100%);
+        color: var(--nf-white);
+        text-align: left;
+        text-decoration: none;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .nf-404-tile small {
+        color: var(--aindev-cyan);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .nf-404-tile strong {
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+
+      .nf-404-tile::after {
+        content: "→";
+        align-self: flex-end;
+        color: var(--nf-gray);
+        font-size: 1.2rem;
+        transition: color 0.25s ease, transform 0.25s ease;
+      }
+
+      .nf-404-tile:hover,
+      .nf-404-tile:focus-visible {
+        transform: translateY(-4px) scale(1.02);
+        border-color: var(--aindev-cyan);
+        box-shadow: 0 12px 28px rgba(0, 91, 154, 0.35);
+        outline: none;
+      }
+
+      .nf-404-tile:hover::after,
+      .nf-404-tile:focus-visible::after {
+        color: var(--aindev-cyan);
+        transform: translateX(4px);
+      }
+
+      /* Responsive mobile */
+      @media (max-width: 580px) {
+        .nf-404-main {
+          padding-bottom: 40px;
+        }
+
+        .nf-404-tiles {
+          grid-template-columns: 1fr;
+          margin-top: 32px;
+        }
+
+        .nf-404-tile {
+          min-height: 84px;
+          flex-direction: row;
+          align-items: center;
+        }
+
+        .nf-404-tile::after {
+          align-self: center;
+        }
+
+        .nf-404-cta {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (min-width: 581px) and (max-width: 768px) {
+        .nf-404-tiles {
+          gap: 10px;
+        }
+
+        .nf-404-tile {
+          padding: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nf-404::after,
+        .nf-404-badge::before,
+        .nf-404-code::before,
+        .nf-404-code::after,
+        .nf-404-code span {
+          animation: none;
+        }
+
+        .nf-404-code::before,
+        .nf-404-code::after {
+          opacity: 0;
+        }
+
+        .nf-404-code span {
+          -webkit-text-fill-color: var(--nf-white);
+          background: none;
+        }
+      }
+
+      @keyframes nf-404-sweep {
+        0%, 100% { background-position: 120% 0; }
+        50% { background-position: -20% 0; }
+      }
+
+      @keyframes nf-404-glitch-a {
+        0%, 90%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+        91% { transform: translate(-4px, 0); clip-path: inset(18% 0 58% 0); }
+        93% { transform: translate(3px, 0); clip-path: inset(62% 0 12% 0); }
+        95% { transform: translate(-2px, 0); clip-path: inset(40% 0 30% 0); }
+        97% { transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+      }
+
+      @keyframes nf-404-glitch-b {
+        0%, 90%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+        91% { transform: translate(4px, 0); clip-path: inset(70% 0 8% 0); }
+        93% { transform: translate(-3px, 0); clip-path: inset(10% 0 74% 0); }
+        95% { transform: translate(2px, 0); clip-path: inset(52% 0 20% 0); }
+        97% { transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+      }
+
+      @keyframes nf-404-blink {
+        to { visibility: hidden; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="nf-404" id="nf-404">
+      <header class="nf-404-header">
+        <a href="/index.html" class="nf-logo" aria-label="Aindev, retour à l'accueil">AINDEV</a>
+      </header>
+
+      <main class="nf-404-main">
+        <div class="nf-404-badge">Signal perdu · Erreur 404</div>
+
+        <h1 class="nf-404-code" data-text="404" aria-label="404">
+          <span>404</span>
+        </h1>
+
+        <p class="nf-404-title">Cette page a quitté la zone de vol ou n'est plus au catalogue.</p>
+        <p class="nf-404-text">
+          Pas de panique : le reste du site est toujours là. Repartez de l'accueil ou explorez ci-dessous.
+        </p>
+
+        <a href="/index.html" class="nf-404-cta">Revenir à l'accueil</a>
+
+        <nav class="nf-404-tiles" aria-label="Pistes de navigation">
+          <a href="/index.html#row-web" class="nf-404-tile">
+            <small>Sites web</small>
+            <strong>Créations Web</strong>
+          </a>
+          <a href="/index.html#row-drone" class="nf-404-tile">
+            <small>Drone 4K</small>
+            <strong>Vidéos Drone</strong>
+          </a>
+          <a href="/index.html#row-guides" class="nf-404-tile">
+            <small>Blog</small>
+            <strong>Guides &amp; Conseils</strong>
+          </a>
+        </nav>
+      </main>
+    </div>
+
+    <script>
+      /* Halo radar : suit doucement la souris (ignoré sur tactile / mouvement réduit) */
+      (function () {
+        var root = document.getElementById('nf-404');
+        if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.addEventListener('mousemove', function (e) {
+          root.style.setProperty('--mx', e.clientX + 'px');
+          root.style.setProperty('--my', e.clientY + 'px');
+        });
+      })();
+    </script>
+  </body>
+</html>
