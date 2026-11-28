@@ -95,6 +95,9 @@ function selectProfile(type, event) {
     // DÉCLENCHE L'ANIMATION DU HERO ICI :
     document.getElementById("billboard-top")?.classList.add("is-revealed");
 
+    // Le header est visible maintenant : on mesure la pilule sur le lien actif
+    refreshActivePill();
+
     if (type === "guillaume") {
       openModalDetails("about");
     } else if (type === "web") {
@@ -216,7 +219,10 @@ const HASH_ROUTES = {
 // #row-drone), puis défile vers la cible comme après un clic depuis l'accueil
 window.addEventListener("DOMContentLoaded", () => {
   const target = HASH_ROUTES[window.location.hash];
-  if (!target) return;
+  if (!target) {
+    pinPillToAccueil();
+    return;
+  }
 
   const profileGate = document.getElementById("profile-gate");
   if (profileGate) profileGate.classList.add("hidden");
@@ -232,6 +238,12 @@ window.addEventListener("DOMContentLoaded", () => {
   startHeroVideo();
   document.getElementById("billboard-top")?.classList.add("is-revealed");
 
+  // Place la cible comme lien actif : la pilule glisse directement vers elle
+  const routedLink = document.querySelector(
+    `.nf-menu-links a.nav-link[data-target="${target}"]`,
+  );
+  if (routedLink && navPill) setActiveLink(routedLink);
+
   // Attend le chargement complet (images, polices) pour calculer la position finale
   window.addEventListener(
     "load",
@@ -242,6 +254,16 @@ window.addEventListener("DOMContentLoaded", () => {
     { once: true },
   );
 });
+
+// Après chargement complet (polices, images), recale la pilule sur « Accueil »
+// si l'arrivée est sans hash routé, car la largeur des liens a pu changer
+window.addEventListener(
+  "load",
+  () => {
+    if (!HASH_ROUTES[window.location.hash]) pinPillToAccueil();
+  },
+  { once: true },
+);
 
 window.addEventListener("scroll", () => {
   const nav = document.getElementById("navbar");
@@ -610,11 +632,14 @@ const navLinks = document.querySelectorAll(".nf-menu-links a.nav-link");
 let isScrollingViaClick = false;
 let unlockScrollTimeout = null;
 
+// La pilule est absolue dans #menu-links (position: relative) : on mesure le lien
+// par rapport à ce conteneur, en retirant sa bordure (clientLeft) pour que
+// translateX corresponde au bord intérieur du conteneur
 function movePillTo(element) {
   if (!element || !navPill || !menuLinks) return;
   const linkRect = element.getBoundingClientRect();
   const menuRect = menuLinks.getBoundingClientRect();
-  const leftPosition = linkRect.left - menuRect.left;
+  const leftPosition = linkRect.left - menuRect.left - menuLinks.clientLeft;
   const linkWidth = linkRect.width;
 
   navPill.style.opacity = "1";
@@ -622,11 +647,26 @@ function movePillTo(element) {
   navPill.style.transform = `translateX(${leftPosition}px)`;
 }
 
+// Tous les déplacements passent par la transition CSS (cubic-bezier) de la pilule
 function setActiveLink(linkElement) {
   if (!linkElement) return;
   navLinks.forEach((l) => l.classList.remove("active"));
   linkElement.classList.add("active");
   movePillTo(linkElement);
+}
+
+// Arrivée normale sur l'accueil (sans hash routé) : la pilule se pose sur « Accueil »
+function pinPillToAccueil() {
+  const accueilLink = document.querySelector(
+    '.nf-menu-links a.nav-link[data-target="top"]',
+  );
+  if (!accueilLink || !navPill) return;
+  setActiveLink(accueilLink);
+}
+
+// Recalcule la pilule sur le lien actif courant (redimensionnement, polices)
+function refreshActivePill() {
+  movePillTo(document.querySelector(".nf-menu-links a.nav-link.active"));
 }
 
 const scrollableSections = [
@@ -642,6 +682,19 @@ const scrollableSections = [
 function updateActiveSectionOnScroll() {
   if (isScrollingViaClick || document.body.style.overflow === "hidden") return;
 
+  // Tout en haut de page, « Accueil » est forcé avant toute vérification de section.
+  // Placé après le verrou de clic : sinon le défilement vers une section, qui passe
+  // par le haut, réactiverait « Accueil » au premier événement scroll.
+  if (window.scrollY <= 80) {
+    const homeLink = document.querySelector('.nav-link[data-target="top"]');
+    if (homeLink) {
+      navLinks.forEach((l) => l.classList.remove("active"));
+      homeLink.classList.add("active");
+      movePillTo(homeLink);
+    }
+    return;
+  }
+
   // const profileGate = document.getElementById("profile-gate");
   // if (
   //   profileGate &&
@@ -656,64 +709,52 @@ function updateActiveSectionOnScroll() {
     window.innerHeight + window.scrollY >=
     document.documentElement.scrollHeight - 100;
 
-  if (window.scrollY < 120 && !isNearBottom) {
-    const homeLink = document.querySelector('.nav-link[data-target="top"]');
-    if (homeLink && !homeLink.classList.contains("active"))
-      setActiveLink(homeLink);
-    return;
-  }
-
-  if (isNearBottom) {
-    const contactLink = document.querySelector(
-      '.nav-link[data-target="contact-section"]',
-    );
-    if (contactLink && !contactLink.classList.contains("active"))
-      setActiveLink(contactLink);
-    return;
-  }
-
+  // Scroll-spy : on retient la dernière section dont le haut a franchi la ligne
+  // d'ancrage (35 % du viewport). Une section reste active tant que la suivante
+  // n'a pas franchi cette ligne : pas de retour à « Accueil » entre deux rangées,
+  // et une section courte (Guides) s'active dès qu'elle est atteinte.
   const viewportAnchor = window.innerHeight * 0.35;
-  let bestTarget = null;
-  let minDistance = Infinity;
+  let currentTarget = null;
 
   scrollableSections.forEach((sec) => {
     const el = document.getElementById(sec.id);
-    if (el) {
-      const rect = el.getBoundingClientRect();
-      const sectionCenter = rect.top + rect.height / 2;
-      const distance = Math.abs(sectionCenter - viewportAnchor);
-      if (distance < minDistance) {
-        minDistance = distance;
-        bestTarget = sec.target;
-      }
+    if (el && el.getBoundingClientRect().top <= viewportAnchor) {
+      currentTarget = sec.target;
     }
   });
 
-  if (bestTarget && bestTarget !== "faq" && bestTarget !== "about") {
-    const targetLink = document.querySelector(
-      `.nav-link[data-target="${bestTarget}"]`,
-    );
-    if (targetLink && !targetLink.classList.contains("active"))
-      setActiveLink(targetLink);
-  }
+  if (isNearBottom) currentTarget = "contact-section";
+  if (!currentTarget) return;
+
+  const targetLink = document.querySelector(
+    `.nav-link[data-target="${currentTarget}"]`,
+  );
+  // La bulle ne s'anime que si la section change réellement
+  if (targetLink && !targetLink.classList.contains("active"))
+    setActiveLink(targetLink);
 }
 
 window.addEventListener("scroll", updateActiveSectionOnScroll, {
   passive: true,
 });
 
-window.addEventListener("DOMContentLoaded", () => {
-  const currentActive =
-    document.querySelector(".nf-menu-links a.nav-link.active") || navLinks[0];
-  setTimeout(() => movePillTo(currentActive), 120);
+// Une molette ou un toucher reprend la main : le verrou du clic ne doit jamais
+// bloquer la mise à jour de « Accueil » au scroll
+["wheel", "touchstart"].forEach((evt) => {
+  window.addEventListener(
+    evt,
+    () => {
+      if (!isScrollingViaClick) return;
+      clearTimeout(unlockScrollTimeout);
+      isScrollingViaClick = false;
+    },
+    { passive: true },
+  );
 });
 
-window.addEventListener("resize", () => {
-  const currentActive = document.querySelector(
-    ".nf-menu-links a.nav-link.active",
-  );
-  if (currentActive) movePillTo(currentActive);
-});
+// Recalcul simple de la pilule : redimensionnement et chargement des polices
+window.addEventListener("resize", refreshActivePill);
+if (document.fonts?.ready) document.fonts.ready.then(refreshActivePill);
 
 // ========================================================
 // 6. GESTION DU MENU MOBILE "EXPLORER ▾"

@@ -16,7 +16,7 @@ Static, single-page portfolio/landing site for Aindev (Guillaume Gemelas, web de
 
 Three source files do all the work:
 
-- **`index.html`** holds the whole page and all content. Sections are stacked in this order: a profile gate (`#profile-gate`, a "who's watching" screen) and loader (`#nf-loader-gate`), then a hero (`#billboard-top`), then Netflix-style rows (`#row-web`, `#row-prestations`, `#row-drone`, `#row-reviews`), then the contact form (`#contact-section`). Project cards, services, and reviews are hard-coded HTML cards, and their details are stored in `data-*` attributes (`data-title`, `data-desc`, `data-client`, `data-tech`, `data-cat`, `data-video`, `data-cover`, `data-link`, `data-index`, `data-target`) that `app.js` reads when a card is opened. Adding or editing a project therefore means editing both the card markup and its `data-*` values, not a data file.
+- **`index.html`** holds the whole page and all content. Sections are stacked in this order: a profile gate (`#profile-gate`, a "who's watching" screen) and loader (`#nf-loader-gate`), then a hero (`#billboard-top`), then Netflix-style rows (`#row-web`, `#row-prestations`, `#row-drone`, `#row-guides`, `#row-reviews`), then the contact form (`#contact-section`). Project cards, services, and reviews are hard-coded HTML cards, and their details are stored in `data-*` attributes (`data-title`, `data-desc`, `data-client`, `data-tech`, `data-cat`, `data-video`, `data-cover`, `data-link`, `data-index`, `data-target`) that `app.js` reads when a card is opened. Adding or editing a project therefore means editing both the card markup and its `data-*` values, not a data file.
 - **`app.js`** is one plain-script file (loaded with `defer`) with no modules, no framework, and no dependencies. It is split into numbered sections marked by `// N.` banner comments:
   1. A universal video embed builder that routes numeric or Vimeo sources to a Vimeo player and everything else to a YouTube embed.
   2. Carousels and the profile selector (`selectProfile` copies the chosen avatar into the loader, form, drawer, and header).
@@ -34,7 +34,7 @@ Behaviour that spans files: the modals in `app.js` are filled from the `data-*` 
 ## Guides (SEO articles)
 
 - `/guides/` holds standalone article pages. They reuse `../style.css` (the `.guide-*` block at the end of it) and do not load `app.js`. Start new articles from `guides/_template.html`, replace every `{{PLACEHOLDER}}`, and keep the CTA block that links to `../index.html#contact-section`.
-- The home page lists them in the `#row-guides` carousel, using real `<a href="/guides/...">` cards (not the modal cards). `#row-guides` is intentionally absent from `scrollableSections` in `app.js` and has no nav link.
+- The home page lists them in the `#row-guides` carousel, using real `<a href="/guides/...">` cards (not the modal cards). `#row-guides` is listed in `scrollableSections` in `app.js` (between `#row-drone` and `#row-reviews`) and has a "Guides" link in both the desktop and mobile menus.
 - For each new article: add a card to `#track-guides` and a `<url>` entry to `sitemap.xml`. Never add `_template.html` to the sitemap.
 - `body` sets `user-select: none` globally; `.guide-article` re-enables text selection, so keep that class on the reading area.
 
