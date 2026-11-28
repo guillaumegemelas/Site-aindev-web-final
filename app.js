@@ -635,10 +635,18 @@ let unlockScrollTimeout = null;
 // La pilule est absolue dans #menu-links (position: relative) : on mesure le lien
 // par rapport à ce conteneur, en retirant sa bordure (clientLeft) pour que
 // translateX corresponde au bord intérieur du conteneur
-function movePillTo(element) {
+// Si la nav n'est pas encore calculée (largeur nulle), on ne pose rien et on
+// relance la mesure à la frame suivante, dans une limite de tentatives (la nav
+// desktop reste en display: none sur mobile, il ne faut pas boucler indéfiniment)
+function movePillTo(element, retries = 10) {
   if (!element || !navPill || !menuLinks) return;
   const linkRect = element.getBoundingClientRect();
   const menuRect = menuLinks.getBoundingClientRect();
+  if (linkRect.width === 0 || menuRect.width === 0) {
+    if (retries > 0)
+      requestAnimationFrame(() => movePillTo(element, retries - 1));
+    return;
+  }
   const leftPosition = linkRect.left - menuRect.left - menuLinks.clientLeft;
   const linkWidth = linkRect.width;
 
