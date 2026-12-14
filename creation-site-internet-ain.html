@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>html, body { background-color: #000000; color: #ffffff; }</style>
+
+    <title>Création site internet Ain &amp; Bourg-en-Bresse | Aindev</title>
+    <meta
+      name="description"
+      content="Création de site internet dans l’Ain par un développeur web indépendant près de Bourg-en-Bresse. Sites vitrines rapides, sur-mesure et sans abonnement caché."
+    />
+    <meta name="author" content="Guillaume Gemelas - Aindev" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link
+      rel="canonical"
+      href="https://aindev-web.fr/creation-site-internet-ain.html"
+    />
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Création site internet Ain &amp; Bourg-en-Bresse | Aindev"
+    />
+    <meta
+      property="og:description"
+      content="Création de site internet dans l’Ain par un développeur web indépendant près de Bourg-en-Bresse. Sites vitrines rapides, sur-mesure et sans abonnement caché."
+    />
+    <meta
+      property="og:url"
+      content="https://aindev-web.fr/creation-site-internet-ain.html"
+    />
+    <meta property="og:site_name" content="Aindev" />
+    <meta
+      property="og:image"
+      content="https://aindev-web.fr/images/site-leger-performant.webp"
+    />
+
+    <!-- JSON-LD Service -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Création de site internet dans l'Ain",
+        "description": "Création de sites vitrines et professionnels sur-mesure, rapides et optimisés SEO local pour les artisans, PME et indépendants de l'Ain et de Bourg-en-Bresse.",
+        "url": "https://aindev-web.fr/creation-site-internet-ain.html",
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Ain (01), Bourg-en-Bresse"
+        },
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "Aindev — Guillaume Gemelas",
+          "url": "https://aindev-web.fr/",
+          "telephone": "+33636421859",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Saint-Étienne-du-Bois",
+            "postalCode": "01370",
+            "addressRegion": "Ain",
+            "addressCountry": "FR"
+          }
+        }
+      }
+    </script>
+
+    <!-- Polices (mêmes que la page d'accueil) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nf-header" id="navbar">
+      <div class="nf-left-nav">
+        <a class="nf-logo" href="/">AINDEV</a>
+
+        <button
+          class="mobile-nav-toggle"
+          id="mobile-nav-toggle"
+          onclick="toggleMobileMenu()"
+          aria-label="Ouvrir le menu de navigation"
+        >
+          <span>Explorer</span>
+          <i class="fa-solid fa-caret-down"></i>
+        </button>
+
+        <nav class="nf-menu-nav-wrap desktop-nav" id="menu-links">
+          <span class="nav-pill-indicator" id="nav-pill"></span>
+          <ul class="nf-menu-links">
+            <li>
+              <a href="/" class="nav-link" data-target="top">Accueil</a>
+            </li>
+            <li>
+              <a href="/#row-web" class="nav-link" data-target="row-web"
+                >Créations</a
+              >
+            </li>
+            <li>
+              <a
+                href="/#row-prestations"
+                class="nav-link active"
+                data-target="row-prestations"
+                >Prestations</a
+              >
+            </li>
+            <li>
+              <a href="/#row-drone" class="nav-link" data-target="row-drone"
+                >Drone</a
+              >
+            </li>
+            <li>
+              <a href="/#row-guides" class="nav-link" data-target="row-guides"
+                >Guides</a
+              >
+            </li>
+            <li>
+              <a href="/#row-reviews" class="nav-link" data-target="row-reviews"
+                >Avis</a
+              >
+            </li>
+            <li>
+              <a href="/#apropos" class="nav-link" data-target="about"
+                >À Propos</a
+              >
+            </li>
+            <li>
+              <a href="/#faq" class="nav-link" data-target="faq">FAQ</a>
+            </li>
+            <li>
+              <a
+                href="/#contact-section"
+                class="nav-link nav-contact-btn"
+                data-target="contact-section"
+                ><span>Contact</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="nf-right-nav">
+        <a class="user-pill" href="/" title="Retour à l'accueil">
+          <svg
+            id="current-user-avatar"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 140 140"
+            width="32"
+            height="32"
+            style="border-radius: 4px"
+            role="img"
+            aria-label="Guillaume Gemelas — Contact direct"
+          >
+            <defs>
+              <linearGradient
+                id="grad-web-pro"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#ffb703" />
+                <stop offset="100%" stop-color="#fb8500" />
+              </linearGradient>
+            </defs>
+            <rect width="140" height="140" rx="10" fill="url(#grad-web-pro)" />
+            <circle cx="45" cy="48" r="6" fill="#ffffff" />
+            <circle cx="95" cy="48" r="6" fill="#ffffff" />
+            <path
+              d="M 46 68 Q 70 88 94 68"
+              stroke="#ffffff"
+              stroke-width="6"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <g transform="translate(43, 91)">
+              <rect
+                x="5"
+                y="0"
+                width="44"
+                height="25"
+                rx="3"
+                fill="#FA9F00"
+                stroke="#ffffff"
+                stroke-width="2"
+              />
+              <path
+                d="M 19 8 L 14 12.5 L 19 17 M 35 8 L 40 12.5 L 35 17 M 28 6 L 24 19"
+                stroke="#ffffff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
+              <path d="M 0 25 L 54 25 L 50 29 L 4 29 Z" fill="#ffffff" />
+            </g>
+          </svg>
+          <i class="fa-solid fa-caret-down" style="font-size: 0.8rem"></i>
+        </a>
+      </div>
+
+      <!-- RIDEAU DÉROULANT MOBILE -->
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-inner">
+          <div class="drawer-header">
+            <span class="drawer-title">Parcourir les sections</span>
+            <button
+              class="drawer-close-btn"
+              onclick="toggleMobileMenu()"
+              aria-label="Fermer le menu"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="mobile-tiles-grid">
+            <a href="/" class="nav-tile">
+              <div class="tile-icon-box blue">
+                <i class="fa-solid fa-house"></i>
+              </div>
+              <div class="tile-info">
+                <strong>Accueil</strong>
+                <span>Présentation</span>
+              </div>
+            </a>
+
+            <a href="/#row-web" class="nav-tile">
+              <div class="tile-icon-box amber">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div class="tile-info">
+                <strong>Créations Web</strong>
+                <span>Réalisations</span>
+              </div>
+            </a>
+
+            <a href="/#row-prestations" class="nav-tile">
+              <div class="tile-icon-box purple">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="tile-info">
+                <strong>Prestations</strong>
+                <span>Expertises</span>
+              </div>
+            </a>
+
+            <a href="/#row-drone" class="nav-tile">
+              <div class="tile-icon-box red">
+                <i class="fa-solid fa-helicopter"></i>
+              </div>
+              <div class="tile-info">
+                <strong>Vidéos par Drone</strong>
+                <span>Captation 4K</span>
+              </div>
+            </a>
+
+            <a href="/#row-guides" class="nav-tile tile-full-width">
+              <div class="tile-icon-box blue">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div class="tile-info">
+                <strong>Guides</strong>
+                <span>Conseils web &amp; drone dans l'Ain</span>
+              </div>
+            </a>
+
+            <a href="/#faq" class="nav-tile tile-full-width">
+              <div class="tile-icon-box teal">
+                <i class="fa-solid fa-circle-question"></i>
+              </div>
+              <div class="tile-info">
+                <strong>FAQ &amp; Méthode</strong>
+                <span>Tarifs, délais et propriété</span>
+              </div>
+            </a>
+
+            <a href="/#apropos" class="nav-tile tile-full-width">
+              <div class="tile-icon-box cyan">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <div class="tile-info">
+                <strong>À Propos de Guillaume</strong>
+                <span>Parcours, stack technique &amp; valeurs</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="mobile-drawer-bottom-actions">
+            <div class="drawer-action-row">
+              <div id="drawer-user-avatar" class="drawer-user-avatar-wrap">
+                <img
+                  src="images/guillaume-portrait.webp"
+                  alt="Avatar actif"
+                />
+              </div>
+              <a href="/#contact-section" class="drawer-full-btn highlight">
+                <i class="fa-solid fa-paper-plane"></i> Lancer mon projet web
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="guide-main">
+      <figure class="guide-hero">
+        <img
+          src="images/site-leger-performant.webp"
+          alt="Création de site internet rapide et sur-mesure dans l'Ain"
+        />
+      </figure>
+
+      <article class="guide-article">
+        <span class="guide-eyebrow">Expertise · Création Web Ain (01)</span>
+        <h1>Création de site internet dans l’Ain et à Bourg-en-Bresse</h1>
+        <p class="guide-meta">
+          Par Guillaume Gemelas · Développeur web indépendant à
+          Saint-Étienne-du-Bois (01)
+        </p>
+
+        <p class="guide-lead">
+          Vous cherchez un développeur web près de Bourg-en-Bresse pour créer ou
+          refaire le site de votre entreprise&nbsp;? Chez
+          <a href="/">Aindev</a>, je conçois des sites internet sur-mesure pour
+          les artisans, PME et indépendants de l’Ain&nbsp;: rapides, clairs sur
+          mobile et pensés pour vous apporter de vrais contacts, sans usine à
+          gaz ni abonnement mensuel caché.
+        </p>
+
+        <h2>1. Un site rapide, lisible et taillé pour votre métier</h2>
+        <p>
+          La plupart des sites professionnels échouent pour deux raisons
+          simples&nbsp;: ils mettent trop de temps à s’afficher sur téléphone,
+          ou ils noient le visiteur sous des phrases creuses. Je privilégie des
+          sites légers, codés proprement, qui s’ouvrent instantanément même en
+          4G dans le Revermont, la Bresse ou la Dombes.
+        </p>
+        <ul>
+          <li>
+            <strong>Design sur-mesure&nbsp;:</strong> pas de modèle générique
+            recyclé dix fois, mais une interface sobre qui reflète votre vrai
+            savoir-faire.
+          </li>
+          <li>
+            <strong>Pensé pour le mobile d’abord&nbsp;:</strong> plus de 70&nbsp;%
+            de vos clients locaux vous cherchent depuis leur smartphone.
+          </li>
+          <li>
+            <strong>Base SEO propre dès le départ&nbsp;:</strong> structure des
+            titres, rapidité, balises et textes calibrés pour Google et la
+            recherche locale.
+          </li>
+        </ul>
+
+        <h2>2. Une méthode directe, d’artisan à professionnel</h2>
+        <p>
+          Pas d’intermédiaire commercial entre nous&nbsp;: la personne avec qui
+          vous échangez au téléphone est celle qui écrit le code et met votre
+          site en ligne.
+        </p>
+        <ul>
+          <li>
+            <strong>Échange de cadrage&nbsp;:</strong> on fait le point sur
+            votre activité, vos clients, vos zones d’intervention autour de
+            Bourg-en-Bresse ou dans l’Ain, et un devis clair est posé avant de
+            démarrer.
+          </li>
+          <li>
+            <strong>Maquette &amp; développement&nbsp;:</strong> je construis le
+            site, j’optimise vos photos et vos textes, puis vous validez chaque
+            détail sur une version de test.
+          </li>
+          <li>
+            <strong>Mise en ligne &amp; autonomie&nbsp;:</strong> configuration
+            du nom de domaine, HTTPS, formulaire sécurisé et indexation Google.
+            Vous êtes 100&nbsp;% propriétaire de votre site.
+          </li>
+        </ul>
+
+        <h2>3. Création ou refonte&nbsp;: ce qu’il faut savoir avant de se lancer</h2>
+        <p>
+          Chaque projet est différent&nbsp;: parfois un site existant a juste
+          besoin d’un bon nettoyage technique, parfois il vaut mieux repartir
+          sur une base saine. Pour préparer votre budget et vos choix en toute
+          transparence, vous pouvez consulter mes guides dédiés&nbsp;:
+        </p>
+        <ul>
+          <li>
+            <a href="/guides/prix-site-internet-professionnel-ain.html"
+              >Combien coûte vraiment un site internet professionnel dans l’Ain
+              en 2026&nbsp;?</a
+            >
+          </li>
+          <li>
+            <a href="/guides/pourquoi-site-statique-rapide-pme-ain.html"
+              >Pourquoi un site statique rapide est souvent le meilleur choix
+              pour une PME de l’Ain</a
+            >
+          </li>
+          <li>
+            <a
+              href="/guides/refonte-site-internet-bourg-en-bresse-optimiser-ou-refaire.html"
+              >Refonte de site internet à Bourg-en-Bresse&nbsp;: optimiser ou
+              tout refaire&nbsp;?</a
+            >
+          </li>
+        </ul>
+        <p>
+          Vous avez déjà un site mais il ne ressort pas sur Google&nbsp;?
+          Découvrez aussi mon accompagnement en
+          <a href="/referencement-seo-local-ain.html"
+            >référencement SEO local dans l’Ain</a
+          >, ou retournez sur la
+          <a href="/">page d’accueil d’Aindev</a> pour voir mes réalisations
+          récentes.
+        </p>
+
+        <section class="guide-cta" aria-labelledby="guide-cta-title">
+          <h2 id="guide-cta-title">Un projet de site internet dans l’Ain ?</h2>
+          <p>
+            Expliquez-moi votre activité en quelques lignes. Je vous réponds
+            rapidement avec un avis honnête et un devis clair, sans engagement.
+          </p>
+          <a class="guide-cta-btn" href="/#contact-section">Me contacter</a>
+        </section>
+      </article>
+    </main>
+
+    <footer class="nf-footer">
+      <div class="footer-full-container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>Plateforme</h3>
+            <ul>
+              <li><a href="/">Accueil</a></li>
+              <li><a href="/#row-web">Créations Web</a></li>
+              <li>
+                <a href="/#row-prestations">Prestations &amp; Expertises</a>
+              </li>
+              <li><a href="/#row-drone">Captation Drone 4K</a></li>
+              <li><a href="/#row-reviews">Avis Vérifiés Google</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Expertises</h3>
+            <ul>
+              <li>
+                <a href="/creation-site-internet-ain.html"
+                  >Création sur-mesure</a
+                >
+              </li>
+              <li>
+                <a href="/#row-prestations">Maintenance &amp; Sécurité</a>
+              </li>
+              <li>
+                <a href="/referencement-seo-local-ain.html"
+                  >Référencement SEO Ain</a
+                >
+              </li>
+              <li>
+                <a href="/#row-prestations">Formation &amp; Pédagogie</a>
+              </li>
+              <li>
+                <a href="/#row-drone">Prises de vues drone</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Ressources</h3>
+            <ul>
+              <li><a href="/#apropos">À Propos de Guillaume</a></li>
+              <li><a href="/#faq">Foire Aux Questions (FAQ)</a></li>
+              <li><a href="/">Changer de profil</a></li>
+              <li>
+                <a href="https://aindev-drone.fr" target="_blank" rel="noopener"
+                  >Site Pôle Drone 4K ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://g.co/kgs/52nCtbk"
+                  target="_blank"
+                  rel="noopener"
+                  >Fiche Google Entreprise ↗</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-brand">
+            <a href="/" class="footer-logo-link" title="Retour à l'accueil">
+              <img
+                src="images/aindev1-1.png"
+                alt="Logo Aindev — Guillaume Gemelas"
+                class="footer-brand-logo"
+              />
+            </a>
+
+            <p class="footer-brand-info">
+              <strong>Guillaume Gemelas</strong><br />
+              Artisan Développeur Web &amp; Télépilote Drone<br />
+              Saint-Étienne-du-Bois · Ain (01)
+            </p>
+            <div class="footer-social-links">
+              <a
+                href="https://www.linkedin.com/in/guillaume-gemelas-a88880230/"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a
+                href="https://github.com/guillaumegemelas"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+              <a
+                href="https://www.facebook.com/people/Guillaume-Gemelas-aindev/61557617930908/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-middle-row">
+          <div class="footer-locale-btn">
+            <i class="fa-solid fa-location-dot"></i> Ain (01) · Région
+            Auvergne-Rhône-Alpes
+          </div>
+
+          <div class="footer-bottom-callout">
+            <span>Une question ?</span>
+            <a href="tel:0636421859" class="footer-phone-direct">
+              <i class="fa-solid fa-phone"></i> 06 36 42 18 59
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <p>© 2026 Aindev — Tous droits réservés.</p>
+          <div class="footer-bottom-links">
+            <a href="/">Mentions Légales &amp; RGPD</a>
+            <span>·</span>
+            <a href="/">Crédits</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      function toggleMobileMenu() {
+        var drawer = document.getElementById("mobile-nav-drawer");
+        var toggleBtn = document.getElementById("mobile-nav-toggle");
+        var isOpen = drawer.classList.toggle("open");
+        toggleBtn.classList.toggle("open", isOpen);
+        document.body.style.overflow = isOpen ? "hidden" : "auto";
+      }
+      var navPill = document.getElementById("nav-pill");
+      var menuLinks = document.getElementById("menu-links");
+      function placeNavPill() {
+        var link = menuLinks.querySelector(".nav-link.active");
+        if (!link) return;
+        var linkRect = link.getBoundingClientRect();
+        var menuRect = menuLinks.getBoundingClientRect();
+        navPill.style.transition = "none";
+        navPill.style.opacity = "1";
+        navPill.style.width = linkRect.width + "px";
+        navPill.style.transform =
+          "translateX(" + (linkRect.left - menuRect.left) + "px)";
+        void navPill.offsetWidth;
+        navPill.style.transition = "";
+      }
+      placeNavPill();
+      window.addEventListener("load", placeNavPill);
+      window.addEventListener("resize", placeNavPill);
+      var navbar = document.getElementById("navbar");
+      window.addEventListener(
+        "scroll",
+        function () {
+          navbar.classList.toggle("scrolled", window.scrollY > 40);
+        },
+        { passive: true }
+      );
+    </script>
+  </body>
+</html>
